@@ -1,0 +1,6 @@
+{
+  "name": "BusGo",
+  "description": "Intercity bus travel booking app with Google Sign-In, seat selection, trip management, saved passengers, and instant e-tickets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

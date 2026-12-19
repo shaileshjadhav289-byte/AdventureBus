@@ -1,0 +1,403 @@
+Bus Travel Booking App (Android) – PRD & TRD
+Working name: BusGo (placeholder) | Platform: Android (Kotlin) | Market: India first | Version: 1.0 draft
+Part A – Product Requirements Document (PRD)
+1. Overview
+BusGo is an Android app that lets travelers search intercity buses, compare operators, pick exact seats, pay online, and travel with an e-ticket. It also gives bus operators a way to list routes, manage inventory and receive payouts. The product is a two-sided marketplace: travelers (demand) and bus operators (supply).
+2. Problem Statement
+• Buying bus tickets offline means agent visits, no price transparency, no seat choice and no refund clarity.
+• Travelers cannot easily compare operators on price, timing, bus type, ratings and boarding points.
+• Operators have fragmented distribution, manual seat tracking and no demand insight.
+3. Goals and Non-Goals
+Goals
+1.  Let a first-time user search and book a ticket in under 2 minutes.
+2.  Reach 99.5% booking success on payment-completed transactions.
+3.  Onboard operators with an inventory API or a simple dashboard.
+4.  Build trust through live tracking, verified ratings, and transparent cancellation rules.
+Non-goals (v1)
+• Train, flight, or hotel booking.
+• iOS app (planned later; backend is platform-agnostic).
+• Bus charter or private hire.
+• International routes.
+4. Target Users and Personas
+Persona	Description	Key needs
+Commuter Priya	25–35, travels Pune–Mumbai weekly	Fast rebooking, saved passengers, last-minute seats
+Student Rahul	18–24, budget conscious	Low price filter, offers, UPI payments
+Family traveler Mehta	35–50, books for 4 people	Seat selection together, safety, cancellation flexibility
+Operator Sunil	Small fleet owner, 10–30 buses	Easy inventory, fast payouts, booking reports
+Support agent	Internal	Look up bookings, issue refunds, resolve disputes
+5. Success Metrics
+Metric	Target (6 months post-launch)
+Search-to-booking conversion	≥ 4%
+Payment success rate	≥ 92%
+Booking completion time (median)	< 2 min
+App crash-free sessions	≥ 99.5%
+30-day repeat booking rate	≥ 20%
+Support tickets per 100 bookings	< 5
+Play Store rating	≥ 4.3
+6. Scope and Feature Requirements
+Priority: P0 = launch blocker, P1 = launch if possible, P2 = post-launch.
+6.1 Onboarding and Authentication (P0)
+• Login with mobile number + OTP (auto-read via SMS Retriever API). Optional Google sign-in.
+• Guest browsing allowed; login required at checkout.
+• Profile: name, email, gender (needed for ladies-seat rules), saved passengers.
+• Language support: English, Hindi, Marathi at launch; more later.
+6.2 Search (P0)
+• Source, destination (autocomplete with city and boarding-point suggestions), date, passenger count.
+• Recent searches and popular routes.
+• Date picker with fare calendar (P1).
+• Return trip option (P1).
+6.3 Search Results and Filters (P0)
+• List of buses: operator, bus type (AC/Non-AC, Seater/Sleeper/Semi-sleeper), departure/arrival, duration, price, seats left, rating.
+• Filters: price range, departure time bands, bus type, operator, amenities (charging, WiFi, blanket, water), rating, boarding/dropping point.
+• Sort: price, departure, duration, rating.
+• Badges: Live Tracking, Free Cancellation, Primo/Verified operator.
+6.4 Bus Details and Seat Selection (P0)
+• Interactive seat layout (lower/upper deck, seater/sleeper) with states: available, booked, selected, ladies-only, unavailable.
+• Per-seat pricing, max 6 seats per booking.
+• Boarding and dropping point selection with time and landmark/map.
+• Amenities, photos, reviews, cancellation policy, and operator details.
+• Seat hold (lock) for 10 minutes once selected.
+6.5 Passenger Details and Checkout (P0)
+• Passenger name, age, gender per seat; contact phone and email.
+• Price breakup: base fare, GST, convenience fee, discounts.
+• Coupon/offer code application.
+• Optional add-ons (P1): travel insurance, free-cancellation upgrade, flexi-ticket.
+6.6 Payments (P0)
+• UPI (intent and collect), debit/credit cards, net banking, wallets.
+• Saved payment methods (tokenised, RBI-compliant).
+• Payment retry without losing the seat hold; clear failure messaging.
+• Auto-refund on payment-success/booking-failure within the SLA.
+6.7 Booking Confirmation and E-Ticket (P0)
+• Confirmation screen with PNR/ticket number, QR code, boarding details.
+• E-ticket via SMS, email, push, and in-app; downloadable PDF; shareable.
+• Works offline once downloaded.
+6.8 My Trips (P0)
+• Upcoming, completed and cancelled tabs.
+• Trip detail with ticket, boarding point map, operator contact.
+• Cancel booking and reschedule (P1) flows.
+6.9 Cancellation and Refunds (P0)
+• Operator-defined cancellation slabs shown before booking.
+• Self-service cancellation with instant refund quote.
+• Refund to the source payment method (or wallet credit), with status tracking.
+6.10 Live Bus Tracking (P1)
+• Real-time bus location on map using GPS from operator devices or API.
+• ETA to the user’s boarding point; delay notifications.
+6.11 Notifications (P0)
+• Booking confirmation, payment failure, trip reminders (24h and 2h), boarding point change, delay alerts, refund updates.
+• Channels: push (FCM), SMS, email, WhatsApp (P2).
+6.12 Ratings and Reviews (P1)
+• Only verified travelers can review after trip completion.
+• Rate bus quality, punctuality, driver behavior, cleanliness; photo upload.
+6.13 Offers, Wallet, and Loyalty (P1/P2)
+• Coupons, first-ride discounts, bank offers.
+• In-app wallet for refunds and cashback.
+• Referral program (P2).
+6.14 Help and Support (P0)
+• FAQ, chat/call support, issue raising per booking, status tracking.
+• Emergency/SOS contact sharing during trip (P2).
+6.15 Safety Features (P1)
+• Share live trip with trusted contacts.
+• Verified operator and driver badges; women-safe filters.
+6.16 Operator Dashboard (Web, P0 for supply)
+• Register, KYC, add buses, layouts, routes, schedules, fares and boarding points.
+• Block seats, bulk fare updates, view live bookings and reports.
+• Payout statements, commission invoices, and cancellation settings.
+• API integration for operators with their own reservation systems.
+6.17 Admin Console (Web, P0)
+• User, operator and booking management; refund approval; offers and commission config.
+• Content management (banners, FAQs); dispute handling; analytics.
+7. Key User Flows
+1.  Book a ticket: Home → Search → Results → Bus detail → Seat selection → Boarding/Dropping → Passenger details → Payment → Confirmation.
+2.  Cancel: My Trips → Trip → Cancel → Review refund → Confirm → Refund status.
+3.  Track bus: My Trips → Trip → Track Bus.
+4.  Operator onboarding: Sign up → KYC → Add fleet → Define routes/schedules → Go live.
+8. Non-Functional Requirements
+Area	Requirement
+Performance	Search results < 2 s (p95); app cold start < 2.5 s on mid-range devices
+Availability	99.9% for booking-critical services
+Scalability	50k concurrent users; 10x spikes during festivals (Diwali, Holi)
+Security	OWASP MASVS L1, TLS 1.2+, PCI-DSS via payment gateway, encrypted PII
+Privacy	DPDP Act 2023 compliance, consent management, data deletion on request
+Accessibility	TalkBack support, scalable fonts, 4.5:1 contrast
+Compatibility	Android 8.0 (API 26) and above; 2 GB RAM devices; app size < 30 MB
+Network	Graceful behavior on 2G/3G; offline ticket access
+Localization	Multi-language, INR currency, local date formats
+9. Business Model
+• Commission per booking from operators (typically 5–12%).
+• Convenience fee charged to travelers (optional).
+• Advertising and promoted listings (P2).
+• Add-on revenue: insurance, flexi-ticket, and cashback sponsorship.
+10. Compliance and Legal
+• Aggregator/intermediary responsibilities under Motor Vehicles Aggregator Guidelines and applicable state rules.
+• GST on commission and convenience fee; tax invoices to operators.
+• RBI card tokenisation and payment aggregator norms (use a licensed PA).
+• DPDP Act 2023; Play Store policies; Terms, Privacy Policy and Refund Policy pages.
+11. Risks and Mitigations
+Risk	Mitigation
+Double booking of seats	Atomic seat locks (Redis) + DB constraints + operator sync
+Payment success but booking failure	Idempotent flows, reconciliation job, auto-refund
+Operator supply shortage	Start with 2–3 high-density corridors (e.g., Pune–Mumbai)
+Peak load at festivals	Autoscaling, queueing, load tests before season
+Fraud and fake operators	KYC, GST/permit verification, manual review
+Strong incumbents	Differentiate on UX, price transparency, tracking quality and support
+12. Release Plan
+Phase	Timeline	Scope
+Phase 0	Weeks 1–4	Research, UX design, architecture, operator partnerships
+MVP (Alpha)	Weeks 5–16	Auth, search, seat selection, payments, e-ticket, My Trips, operator dashboard, admin basics
+Beta	Weeks 17–22	Cancellations/refunds, notifications, offers, support, closed beta on one corridor
+Launch v1.0	Weeks 23–26	Play Store release, 5–10 corridors, marketing
+v1.1+	Post-launch	Live tracking, reviews, wallet, reschedule, referral, more languages
+13. Open Questions
+• Build own inventory system vs. integrate with existing operator CRS providers first?
+• Which payment aggregator (Razorpay, Cashfree, PayU)?
+• Will v1 support partial refunds and operator-initiated cancellations?
+• Maps provider: Google Maps vs. Mapbox vs. MapmyIndia (cost vs. accuracy)?
+Part B – Technical Requirements Document (TRD)
+1. Architecture Summary
+• Client: Native Android app (Kotlin, Jetpack Compose, MVVM + Clean Architecture).
+• Backend: Microservices (or modular monolith to start) behind an API gateway, REST + WebSocket.
+• Data: PostgreSQL (transactional), Redis (seat locks, cache), Elasticsearch/OpenSearch (search), object storage (S3), Kafka/SQS (events).
+• Cloud: AWS or GCP (Mumbai region), containerized on Kubernetes (EKS/GKE) or ECS.
+Android App ──HTTPS──▶ API Gateway / WAF ──▶ Services
+                                              ├─ Auth Service
+                                              ├─ Search & Catalog Service ──▶ OpenSearch
+                                              ├─ Inventory & Seat-Lock Service ──▶ Redis + PostgreSQL
+                                              ├─ Booking Service ──▶ PostgreSQL
+                                              ├─ Payment Service ──▶ Payment Gateway
+                                              ├─ Notification Service ──▶ FCM / SMS / Email
+                                              ├─ Tracking Service ──▶ WebSocket + Redis Geo
+                                              ├─ Pricing & Offers Service
+                                              ├─ Operator Integration Service
+                                              └─ Admin / Reporting Service
+                         Event bus (Kafka/SQS) connects services asynchronously
+2. Android App Technical Spec
+2.1 Stack
+Concern	Choice
+Language	Kotlin (coroutines + Flow)
+UI	Jetpack Compose + Material 3
+Architecture	MVVM, Clean Architecture (UI / Domain / Data), unidirectional data flow
+DI	Hilt
+Networking	Retrofit + OkHttp, Kotlin Serialization (or Moshi)
+Local DB	Room (recent searches, passengers, offline tickets)
+Preferences	DataStore (encrypted via Tink for sensitive values)
+Navigation	Navigation Compose
+Images	Coil
+Maps	Google Maps SDK / Maps Compose
+Push	Firebase Cloud Messaging
+Background work	WorkManager
+Paging	Paging 3 for results lists
+Analytics/Crash	Firebase Analytics, Crashlytics, Performance Monitoring
+Remote config	Firebase Remote Config / feature flags
+Testing	JUnit5, MockK, Turbine, Compose UI tests, Espresso, Robolectric
+Build	Gradle (Kotlin DSL), version catalogs, R8 shrinking, App Bundles
+Min / Target SDK	minSdk 26, targetSdk = latest required by Play Store
+2.2 Module Structure
+app/
+core/ (network, database, ui, common, analytics)
+feature/
+  auth/ search/ results/ seatselection/ checkout/
+  payment/ booking/ mytrips/ tracking/ support/ profile/
+data/ (repositories, DTOs, mappers)
+domain/ (use cases, models)
+Multi-module setup improves build times and enforces boundaries. Each feature exposes a navigation graph.
+2.3 Key Client Behaviors
+• Seat layout rendering: Custom Compose Canvas/Grid component driven by layout JSON (rows, columns, decks, seat type, price, status). Must render 60 seats at 60 fps.
+• Seat hold timer: Server-authoritative TTL; client shows countdown from server expiresAt, not local clock only.
+• Payments: Use gateway SDK (Razorpay/Cashfree) with UPI intent; confirm final state from server, never trust client callback alone.
+• Offline: Cache e-tickets, recent searches and passenger list; queue non-critical analytics events.
+• Deep links: App Links for ticket share, offers and booking pages.
+• Resilience: Retry with exponential backoff for idempotent GETs; idempotency keys for booking and payment POSTs.
+• Auth: Short-lived JWT access token + rotating refresh token in EncryptedSharedPreferences/Keystore.
+• OTP: SMS Retriever API (no SMS read permission needed).
+2.4 Android Security
+• Certificate pinning (with backup pins) and TLS only; network_security_config blocks cleartext.
+• Play Integrity API to detect tampered apps/emulators on sensitive endpoints.
+• R8 obfuscation; no secrets in the APK; API keys restricted by package + SHA-1.
+• Block screenshots on payment screens (FLAG_SECURE).
+• Never store card data; use tokenised payment methods.
+3. Backend Technical Spec
+3.1 Stack
+Concern	Choice
+Language/framework	Java/Kotlin Spring Boot or Node.js (NestJS) or Go; pick team strength
+API style	REST (OpenAPI 3) for clients, gRPC optional between services, WebSocket/SSE for tracking
+Database	PostgreSQL 15+ (primary + read replicas)
+Cache / locks	Redis Cluster
+Search	OpenSearch/Elasticsearch
+Messaging	Kafka (or SQS/SNS to start)
+Object storage	S3 / GCS for tickets, images, KYC docs
+CI/CD	GitHub Actions, Docker, Helm/ArgoCD
+IaC	Terraform
+Observability	OpenTelemetry, Prometheus + Grafana, ELK/Loki, Sentry
+3.2 Core Services and Responsibilities
+Service	Responsibility
+Auth	OTP login, token issuance/refresh, device management, rate limiting
+Catalog	Cities, routes, operators, buses, boarding points, amenities
+Search	Index trips; serve filtered/sorted results; autocomplete
+Inventory	Trip schedules, seat maps, seat availability, seat locks, operator sync
+Pricing & Offers	Fare rules, taxes, fees, coupon validation, dynamic pricing (later)
+Booking	Booking state machine, ticket generation, cancellation, reschedule
+Payment	Create orders, handle webhooks, reconciliation, refunds
+Notification	Templates, multi-channel delivery, retries, user preferences
+Tracking	Ingest GPS, compute ETA, stream to clients
+Operator integration	Adapters for operator CRS APIs, polling/webhooks, mapping
+Admin/Reporting	Back-office APIs, analytics, settlements
+3.3 Seat Locking and Booking State Machine (critical)
+Seat lock: On seat selection, the Inventory service acquires a Redis lock per tripId:seatNo with TTL = 10 min (SET key value NX PX). Lock value contains userId + lockId. Locks are confirmed or released by the Booking service. The DB enforces a unique constraint on (trip_id, seat_no) for confirmed bookings as the final guard.
+Booking states:
+INITIATED → SEATS_LOCKED → PAYMENT_PENDING → PAYMENT_SUCCESS → CONFIRMED
+                                   │                │
+                                   ▼                ▼
+                            PAYMENT_FAILED   CONFIRMATION_FAILED → REFUND_INITIATED → REFUNDED
+CONFIRMED → CANCELLATION_REQUESTED → CANCELLED → REFUND_INITIATED → REFUNDED
+SEATS_LOCKED → EXPIRED (lock timeout)
+Rules:
+• Every transition is persisted and emits an event; transitions are idempotent.
+• Payment webhook is the source of truth; a reconciliation job runs every 5 minutes for stuck PAYMENT_PENDING bookings.
+• If payment succeeds but seat confirmation fails with the operator, trigger automatic refund and notify the user.
+3.4 Operator Inventory Integration
+Two supply modes:
+1.  Native: Operator uses our dashboard; we own inventory.
+2.  Integrated: Operator has an existing reservation system; we use adapters (REST/SOAP) for getTrips, getSeatLayout, blockSeat, confirmSeat, cancelSeat. Adapters normalise to our internal model, with circuit breakers, timeouts, and cached availability (30–60 s TTL).
+3.5 Search Design
+• Index documents per trip instance (route, date, departure time, bus type, fare range, seats left, rating, amenities).
+• Nightly job generates trip instances for the next 60–90 days from schedules; seat counts updated via events.
+• Query p95 < 300 ms at the service level; results cached for popular routes (30 s TTL).
+• Autocomplete uses prefix/edge-ngram on city names with Hindi/Marathi aliases.
+4. Data Model (core entities)
+Entity	Key fields
+User	id, phone, email, name, gender, created_at, status
+Passenger	id, user_id, name, age, gender
+Operator	id, name, gst_no, kyc_status, commission_pct, payout_account
+Bus	id, operator_id, reg_no, type, layout_id, amenities[]
+SeatLayout	id, deck_config (JSON), seat_defs (JSON)
+Route	id, source_city_id, dest_city_id, distance_km
+Schedule	id, route_id, bus_id, departure_time, duration, days_of_week, base_fare_rules
+BoardingPoint	id, route_id, city_id, name, lat, lng, offset_minutes, type (board/drop)
+Trip	id, schedule_id, travel_date, status, seats_total, seats_available
+TripSeat	trip_id, seat_no, status, price
+Booking	id, user_id, trip_id, state, total_amount, fee, tax, boarding_id, dropping_id, pnr
+BookingSeat	booking_id, seat_no, passenger_id, fare
+Payment	id, booking_id, gateway, gateway_order_id, status, amount, method
+Refund	id, payment_id, amount, status, reason, gateway_ref
+Coupon	id, code, rules (JSON), validity, usage_limits
+Review	id, booking_id, ratings (JSON), text, photos[]
+Notification	id, user_id, type, channel, status
+SupportTicket	id, booking_id, user_id, category, status
+5. API Design (representative)
+Base URL https://api.busgo.example/v1. JSON over HTTPS. Auth via Authorization: Bearer <JWT>. Idempotency via Idempotency-Key header on POST bookings/payments. Pagination uses cursor-based ?cursor=&limit=.
+Method	Endpoint	Purpose
+POST	/auth/otp/send	Send OTP
+POST	/auth/otp/verify	Verify OTP, return tokens
+POST	/auth/token/refresh	Refresh access token
+GET	/cities?q=	Autocomplete cities
+GET	/trips/search?from=&to=&date=&filters=	Search buses
+GET	/trips/{tripId}	Bus detail, policies, points
+GET	/trips/{tripId}/seats	Seat map with live status
+POST	/trips/{tripId}/seat-locks	Lock selected seats (returns lockId, expiresAt)
+DELETE	/seat-locks/{lockId}	Release seats
+POST	/bookings	Create booking from lock + passenger details
+POST	/bookings/{id}/payment-order	Create payment order
+POST	/webhooks/payments	Gateway webhook (signature verified)
+GET	/bookings/{id}	Booking and ticket details
+GET	/me/bookings?status=	My trips
+GET	/bookings/{id}/cancellation-quote	Refund preview
+POST	/bookings/{id}/cancel	Cancel booking
+GET	/bookings/{id}/tracking	Live location and ETA
+POST	/coupons/validate	Validate coupon
+POST	/reviews	Submit review
+POST	/support/tickets	Raise issue
+Sample: create seat lock
+POST /v1/trips/8821/seat-locks
+{ "seats": ["L12", "L13"], "boardingPointId": 301, "droppingPointId": 455 }
+
+200 OK
+{ "lockId": "lk_9f31", "expiresAt": "2026-12-19T10:42:00Z",
+  "priceSummary": { "base": 1700, "tax": 85, "fee": 40, "total": 1825, "currency": "INR" } }
+Error format: { "error": { "code": "SEAT_UNAVAILABLE", "message": "...", "details": {} } }.
+6. Payments Technical Details
+• Use a licensed payment aggregator SDK (Razorpay / Cashfree / PayU). No card data touches our servers (PCI-DSS SAQ-A scope).
+• Server creates order → client completes payment via SDK → gateway webhook confirms → booking confirmed.
+• Verify webhook signatures; deduplicate events by gateway_event_id.
+• Refunds via gateway API with status polling and webhook; ledger table records all money movement.
+• Daily reconciliation against gateway settlement reports; operator settlement T+2 (configurable).
+7. Notifications
+• Event-driven: BookingConfirmed, PaymentFailed, TripReminder, BusDelayed, RefundProcessed consumed by Notification service.
+• Channels: FCM push (primary), SMS via DLT-registered templates (TRAI compliance), email via SES/SendGrid.
+• Retry with dead-letter queue; user-level opt-outs for promotional messages.
+8. Live Tracking
+• Operator driver app or GPS device posts location every 10–15 s to the Tracking service.
+• Store latest position in Redis Geo; archive to time-series storage.
+• Clients subscribe via WebSocket/SSE; fall back to 20 s polling.
+• ETA computed using route polyline + live speed; delay events trigger notifications.
+9. Security and Privacy
+• API gateway with WAF, rate limiting (per IP/user/phone for OTP), bot protection.
+• JWT access tokens (15 min), refresh token rotation, device binding.
+• RBAC for admin and operator roles; audit logs for all back-office actions.
+• PII encrypted at rest (KMS), field-level encryption for KYC and phone; TLS everywhere.
+• Secrets in a manager (AWS Secrets Manager / Vault); no secrets in repos.
+• Data retention and deletion workflows aligned with DPDP Act; consent logs stored.
+• Regular dependency scanning, SAST/DAST, and annual penetration tests.
+10. Performance and Scalability Plan
+Concern	Approach
+Read-heavy search	OpenSearch + Redis cache, CDN for static assets
+Seat contention	Redis atomic locks, short critical sections, DB unique constraints
+Festival spikes	Horizontal pod autoscaling, pre-scaling, queue-based notification sending
+DB growth	Partition Trip/TripSeat by month; archive old trips
+Resilience	Multi-AZ, health checks, circuit breakers, retries with jitter, graceful degradation (e.g., hide tracking if down)
+Capacity targets	2,000 search RPS, 200 booking RPS peak, load-tested at 2x
+11. Observability and Operations
+• Structured JSON logs with correlation IDs from app through all services.
+• SLO dashboards: search latency, booking success rate, payment success rate, seat-lock conflicts.
+• Alerts: payment webhook failures, reconciliation mismatches, error-rate spikes, queue lag.
+• Runbooks for payment outage, operator API outage, and DB failover.
+• Backups: PostgreSQL PITR (RPO 5 min), cross-region snapshot; DR drill twice a year (RTO 1 hour).
+12. Testing Strategy
+• Unit tests: domain logic, seat-lock logic, pricing, refund calculation (target ≥ 80% on core modules).
+• Integration tests: DB, Redis, payment sandbox, operator adapter mocks (contract tests with Pact).
+• E2E: Android instrumented tests for booking flow; backend API test suites.
+• Load tests: k6/Gatling on search and booking; concurrency tests for double-booking prevention.
+• Device matrix: Android 8–15; low-end (2 GB), mid-range and tablets; Firebase Test Lab.
+• Security: MobSF, dependency scans, pen test before launch.
+• UAT/Beta: Play Console closed testing and internal track.
+13. CI/CD and Release
+• Trunk-based development with PR reviews, ktlint/detekt, and automated tests on every PR.
+• Android: GitHub Actions/Bitrise builds signed AAB, uploaded to Play internal track; staged rollout (5% → 20% → 50% → 100%).
+• Backend: container build, scan, deploy to staging, then production via blue-green or canary.
+• Feature flags for risky features; in-app update prompts (Play In-App Updates).
+• Environments: dev, staging (mirrors prod), production.
+14. Analytics Events (examples)
+search_submitted, results_viewed, filter_applied, bus_selected, seat_selected, lock_expired, checkout_started, payment_initiated, payment_success, payment_failed, booking_confirmed, booking_cancelled, ticket_viewed, support_contacted. Use a funnel dashboard to track drop-off at each step.
+15. Third-Party Services
+Need	Options
+Payments	Razorpay, Cashfree, PayU
+Maps / geocoding	Google Maps Platform, MapmyIndia, Mapbox
+SMS/OTP	MSG91, Twilio, Gupshup (DLT registered)
+Email	AWS SES, SendGrid
+Push	Firebase Cloud Messaging
+Support desk	Freshdesk, Zendesk
+KYC	Digio, Signzy, Karza
+Analytics	Firebase, Mixpanel/CleverTap
+16. Team and Effort Estimate (MVP, ~26 weeks)
+Role	Count
+Product manager	1
+UI/UX designer	1–2
+Android engineers	2–3
+Backend engineers	3–4
+Web engineer (operator + admin)	1–2
+QA engineers	2
+DevOps/SRE	1
+Business/operations (supply onboarding, support)	2–3
+Rough build cost depends heavily on geography and team; plan for cloud costs, payment gateway fees, SMS costs, maps API usage and marketing separately.
+17. Milestones (Engineering)
+Milestone	Deliverables
+M1 (wk 1–4)	Architecture, design system, CI/CD, auth, catalog
+M2 (wk 5–10)	Search, seat map, seat lock, operator dashboard v1
+M3 (wk 11–16)	Booking, payments, e-ticket, My Trips
+M4 (wk 17–22)	Cancellation/refunds, notifications, offers, admin console, hardening
+M5 (wk 23–26)	Load/security testing, beta, Play Store launch
+18. Assumptions and Dependencies
+• At least 20–30 operators signed per launch corridor before go-live.
+• Payment aggregator onboarding and DLT registration complete by week 8.
+• Operators can provide seat layouts, fares and cancellation policies in a structured form.
+• Legal review of aggregator obligations and refund policy is done before launch.
+This is a starting-point document: adjust scope, priorities and technology choices to your team, budget and market.

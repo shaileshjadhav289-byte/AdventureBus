@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">BusGo</string>
+    <string name="tagline">Intercity bus travel, made effortless</string>
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_trips">My Trips</string>
+    <string name="nav_offers">Offers</string>
+    <string name="nav_profile">Profile</string>
+    <string name="search_buses">Search Buses</string>
+    <string name="from_city_label">From</string>
+    <string name="to_city_label">To</string>
+    <string name="popular_routes">Popular Corridors</string>
+    <string name="recent_searches">Recent Searches</string>
+    <string name="select_seats">Select Seats</string>
+    <string name="proceed_checkout">Proceed to Checkout</string>
+    <string name="confirm_and_pay">Confirm &amp; Pay</string>
+    <string name="empty_trips_title">No trips yet</string>
+    <string name="empty_trips_subtitle">Book your next intercity ride and access your e-ticket anytime.</string>
+    <string name="saved_passengers">Saved Passengers</string>
+    <string name="help_support">Help &amp; Support</string>
+</resources>

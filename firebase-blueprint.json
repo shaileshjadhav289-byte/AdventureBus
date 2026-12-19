@@ -1,0 +1,133 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated traveler profile information and preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID owning this profile." },
+        "name": { "type": "string", "description": "Traveler full name." },
+        "email": { "type": "string", "format": "email", "description": "Traveler email address." },
+        "phone": { "type": "string", "description": "Optional contact mobile number." },
+        "gender": { "type": "string", "enum": ["MALE", "FEMALE", "OTHER", "UNSPECIFIED"] },
+        "preferredLanguage": { "type": "string", "enum": ["EN", "HI", "MR"] },
+        "photoUrl": { "type": "string", "description": "Optional profile photo URL." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "name", "email", "gender", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "SavedPassenger": {
+      "title": "SavedPassenger",
+      "description": "Reusable passenger record saved by a traveler for fast checkout.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "age": { "type": "integer" },
+        "gender": { "type": "string", "enum": ["MALE", "FEMALE", "OTHER"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "age", "gender", "createdAt", "updatedAt"]
+    },
+    "RecentSearch": {
+      "title": "RecentSearch",
+      "description": "Saved intercity bus route search history.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fromCity": { "type": "string" },
+        "toCity": { "type": "string" },
+        "travelDate": { "type": "string" },
+        "passengerCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fromCity", "toCity", "travelDate", "passengerCount", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Bus ticket booking with fare breakup, seats, boarding details, and refund tracking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "pnr": { "type": "string" },
+        "tripId": { "type": "string" },
+        "operatorName": { "type": "string" },
+        "busType": { "type": "string" },
+        "fromCity": { "type": "string" },
+        "toCity": { "type": "string" },
+        "travelDate": { "type": "string" },
+        "departureTime": { "type": "string" },
+        "arrivalTime": { "type": "string" },
+        "durationText": { "type": "string" },
+        "boardingPoint": { "type": "string" },
+        "droppingPoint": { "type": "string" },
+        "seats": { "type": "array" },
+        "passengerSummary": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "contactEmail": { "type": "string" },
+        "baseFare": { "type": "integer" },
+        "gstAmount": { "type": "integer" },
+        "convenienceFee": { "type": "integer" },
+        "addonAmount": { "type": "integer" },
+        "discountAmount": { "type": "integer" },
+        "totalAmount": { "type": "integer" },
+        "couponCode": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["UPI", "CARD", "NET_BANKING", "WALLET"] },
+        "status": { "type": "string", "enum": ["CONFIRMED", "COMPLETED", "CANCELLED"] },
+        "refundAmount": { "type": "integer" },
+        "refundStatus": { "type": "string", "enum": ["NONE", "INITIATED", "REFUNDED"] },
+        "freeCancellation": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "pnr", "tripId", "operatorName", "busType", "fromCity", "toCity",
+        "travelDate", "departureTime", "arrivalTime", "durationText",
+        "boardingPoint", "droppingPoint", "seats", "passengerSummary",
+        "contactPhone", "contactEmail", "baseFare", "gstAmount", "convenienceFee",
+        "addonAmount", "discountAmount", "totalAmount", "paymentMethod", "status",
+        "refundAmount", "refundStatus", "freeCancellation", "createdAt", "updatedAt"
+      ]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Customer help and booking issue tickets submitted by a traveler.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "bookingPnr": { "type": "string" },
+        "category": { "type": "string", "enum": ["BOOKING", "REFUND", "BOARDING", "SAFETY", "OTHER"] },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "IN_REVIEW", "RESOLVED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "description", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile document owned by userId."
+    },
+    "/users/{userId}/passengers/{passengerId}": {
+      "schema": { "$ref": "#/entities/SavedPassenger" },
+      "description": "Saved passengers owned by userId."
+    },
+    "/users/{userId}/recent_searches/{searchId}": {
+      "schema": { "$ref": "#/entities/RecentSearch" },
+      "description": "Recent intercity bus searches owned by userId."
+    },
+    "/users/{userId}/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Booked tickets and cancellation state owned by userId."
+    },
+    "/users/{userId}/support_tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Support issue tickets raised by userId."
+    }
+  }
+}
